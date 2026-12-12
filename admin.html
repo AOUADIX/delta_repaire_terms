@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تعديل شروط الضمان | DELTA PHONE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #3e9192;
+      --brand-dark: #2c6e6f;
+      --bg: #f1f5f9;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: #1e293b;
+      padding: 20px 14px 50px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-brand img {
+      width: 58px;
+      height: 58px;
+    }
+    .header-brand h1 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--brand-dark);
+    }
+    .header-brand p {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .preview-link {
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-title.green { color: #059669; }
+    .card-title.red { color: #dc2626; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #475569;
+    }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--brand);
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .item-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn-del {
+      background: #fee2e2;
+      color: #dc2626;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-add {
+      border: none;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: #fff;
+      margin-top: 6px;
+    }
+    .btn-add.green { background: var(--green); }
+    .btn-add.red { background: var(--red); }
+
+    .save-bar {
+      position: sticky;
+      bottom: 14px;
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+    }
+    .btn-save {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-msg {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="header">
+    <div class="header-brand">
+      <img src="LOGO_1_teal.svg" alt="Logo">
+      <div>
+        <h1>لوحة تعديل شروط الضمان</h1>
+        <p>DELTA PHONE — إدارة المحتوى المباشر</p>
+      </div>
+    </div>
+    <a href="index.html" target="_blank" class="preview-link">معاينة صفحة الزبائن ↗</a>
+  </header>
+
+  <!-- إعدادات الربط مع GitHub (تُحفظ في متصفحك فقط) -->
+  <div class="card">
+    <div class="card-title">إعدادات الربط مع GitHub (تُحفظ في جهازك فقط)</div>
+    <div class="grid-3">
+      <div>
+        <label>اسم المستخدم في GitHub</label>
+        <input type="text" id="ghOwner" placeholder="مثال: abdullatif-dev" dir="ltr">
+      </div>
+      <div>
+        <label>اسم المستودع (Repository)</label>
+        <input type="text" id="ghRepo" placeholder="مثال: delta-terms" dir="ltr">
+      </div>
+      <div>
+        <label>رمز الوصول (GitHub Token)</label>
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" dir="ltr">
+      </div>
+    </div>
+    <p class="hint">
+      ملاحظة: يتم حفظ هذه البيانات محلياً في متصفحك فقط لتتمكن من الحفظ بنقرة واحدة دون إعادة إدخالها.
+    </p>
+  </div>
+
+  <!-- قسم ما يشمله الضمان -->
+  <div class="card" style="border-top: 4px solid var(--green);">
+    <div class="card-title green">
+      <span>✓ ما يشمله الضمان (الواجهة الخضراء)</span>
+    </div>
+    <div id="warrantyList"></div>
+    <button type="button" class="btn-add green" onclick="addItem('warranty')">+ إضافة نقطة جديدة للضمان</button>
+  </div>
+
+  <!-- قسم ما لا يشمله الضمان -->
+  <div class="card" style="border-top: 4px solid var(--red);">
+    <div class="card-title red">
+      <span>✕ ما لا يشمله الضمان (الواجهة الحمراء)</span>
+    </div>
+    <div id="exclusionsList"></div>
+    <button type="button" class="btn-add red" onclick="addItem('exclusions')">+ إضافة نقطة جديدة للاستثناءات</button>
+  </div>
+
+  <div class="save-bar">
+    <span class="status-msg" id="statusMsg">جاهز للتعديل والحفظ</span>
+    <button type="button" class="btn-save" id="saveBtn" onclick="saveToGitHub()">حفظ ونشر للزبائن</button>
+  </div>
+</div>
+
+<script>
+  let data = {
+    shopName: 'DELTA PHONE',
+    subtitle: 'شروط الصيانة والضمان',
+    lastUpdated: new Date().toISOString().slice(0, 10),
+    warranty: [],
+    exclusions: []
+  };
+
+  // استرجاع إعدادات GitHub المحفوظة في المتصفح
+  ['ghOwner', 'ghRepo', 'ghToken'].forEach(id => {
+    const el = document.getElementById(id);
+    el.value = localStorage.getItem(id) || '';
+    el.addEventListener('input', () => localStorage.setItem(id, el.value.trim()));
+  });
+
+  // محاولة استنتاج اسم المستخدم والمستودع تلقائياً من رابط GitHub Pages
+  if (!document.getElementById('ghOwner').value && location.hostname.endsWith('.github.io')) {
+    document.getElementById('ghOwner').value = location.hostname.split('.')[0];
+    const pathParts = location.pathname.split('/').filter(Boolean);
+    if (pathParts.length > 0) document.getElementById('ghRepo').value = pathParts[0];
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('terms.json?v=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) data = await res.json();
+    } catch (e) {}
+    renderList('warranty');
+    renderList('exclusions');
+  }
+
+  function renderList(type) {
+    const container = document.getElementById(type + 'List');
+    container.innerHTML = '';
+    data[type].forEach((val, idx) => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML = `
+        <span class="item-num">${idx + 1}</span>
+        <input type="text" value="${val.replace(/"/g, '&quot;')}" oninput="data['${type}'][${idx}] = this.value">
+        <button type="button" class="btn-del" title="حذف" onclick="removeItem('${type}', ${idx})">✕</button>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function addItem(type) {
+    data[type].push('');
+    renderList(type);
+  }
+
+  function removeItem(type, idx) {
+    data[type].splice(idx, 1);
+    renderList(type);
+  }
+
+  // ترميز UTF-8 إلى Base64 لدعم اللغة العربية في GitHub API
+  function utf8ToBase64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+
+  async function saveToGitHub() {
+    const owner = document.getElementById('ghOwner').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const token = document.getElementById('ghToken').value.trim();
+    const status = document.getElementById('statusMsg');
+    const btn = document.getElementById('saveBtn');
+
+    if (!owner || !repo || !token) {
+      status.textContent = '⚠️ يرجى إدخال اسم المستخدم، اسم المستودع، والـ Token أولاً.';
+      return;
+    }
+
+    // تنظيف النقاط الفارغة وتحديث التاريخ
+    data.warranty = data.warranty.map(s => s.trim()).filter(Boolean);
+    data.exclusions = data.exclusions.map(s => s.trim()).filter(Boolean);
+    data.lastUpdated = new Date().toISOString().slice(0, 10);
+
+    btn.disabled = true;
+    status.textContent = '⏳ جاري الحفظ على GitHub...';
+
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/terms.json`;
+    const headers = {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
+    try {
+      // 1. جلب SHA الحالي للملف
+      let sha = undefined;
+      const getRes = await fetch(apiUrl, { headers });
+      if (getRes.ok) {
+        const fileInfo = await getRes.json();
+        sha = fileInfo.sha;
+      }
+
+      // 2. تحديث الملف
+      const content = utf8ToBase64(JSON.stringify(data, null, 2));
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: 'تحديث شروط الصيانة والضمان',
+          content: content,
+          sha: sha
+        })
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json();
+        throw new Error(err.message || 'فشل الحفظ');
+      }
+
+      renderList('warranty');
+      renderList('exclusions');
+      status.textContent = '✅ تم الحفظ بنجاح! سيظهر التحديث للزبائن خلال ثوانٍ.';
+    } catch (e) {
+      status.textContent = '❌ خطأ: ' + e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>

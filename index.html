@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DELTA PHONE | شروط الصيانة والضمان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #3e9192;
+      --brand-dark: #2c6e6f;
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+
+      --green-main: #10b981;
+      --green-dark: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --red-main: #ef4444;
+      --red-dark: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background-color 0.35s ease;
+    }
+
+    body.mode-warranty {
+      background-color: var(--green-bg);
+    }
+
+    body.mode-exclusions {
+      background-color: var(--red-bg);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      padding: 24px 18px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* الترويسة والشعار */
+    .header {
+      text-align: center;
+      margin-bottom: 26px;
+      animation: fadeDown 0.4s ease;
+    }
+
+    .logo-wrap {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 5px;
+      box-shadow: 0 10px 25px rgba(62, 145, 146, 0.22);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .shop-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--brand-dark);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+
+    .shop-sub {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* شاشة البداية (الزران الكبيران) */
+    .home-view {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 8px;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .big-choice {
+      border: none;
+      border-radius: 22px;
+      padding: 26px 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: right;
+      font-family: inherit;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .big-choice:active {
+      transform: scale(0.97);
+    }
+
+    .big-choice.green {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      box-shadow: 0 12px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .big-choice.red {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      box-shadow: 0 12px 24px rgba(239, 68, 68, 0.28);
+    }
+
+    .choice-text h2 {
+      font-size: 1.32rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .choice-text p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .choice-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    /* شاشة عرض النقاط */
+    .details-view {
+      display: none;
+      flex-direction: column;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .details-view.active {
+      display: flex;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+    }
+
+    .mode-warranty .back-btn {
+      background: var(--green-dark);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.25);
+    }
+
+    .mode-exclusions .back-btn {
+      background: var(--red-dark);
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+    }
+
+    .section-badge {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .mode-warranty .section-badge {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .mode-exclusions .section-badge {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .terms-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border: 2px solid transparent;
+    }
+
+    .mode-warranty .terms-card {
+      border-color: var(--green-border);
+    }
+
+    .mode-exclusions .terms-card {
+      border-color: var(--red-border);
+    }
+
+    .card-heading {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-warranty .card-heading {
+      color: #065f46;
+    }
+
+    .mode-exclusions .card-heading {
+      color: #991b1b;
+    }
+
+    .points-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .point-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      background: #f8fafc;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 1px solid #f1f5f9;
+      line-height: 1.65;
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .num-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      margin-top: 1px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: auto;
+      padding-top: 26px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .loader {
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <div class="logo-wrap">
+        <img src="LOGO_1_teal.svg" alt="DELTA PHONE Logo">
+      </div>
+      <h1 class="shop-title" id="shopTitle">DELTA PHONE</h1>
+      <p class="shop-sub" id="shopSub">شروط الصيانة والضمان</p>
+    </header>
+
+    <div id="loader" class="loader">جاري تحميل الشروط...</div>
+
+    <!-- الشاشة الرئيسية: الزران الكبيران -->
+    <main id="homeView" class="home-view" style="display:none;">
+      <button type="button" class="big-choice green" onclick="openSection('warranty')">
+        <div class="choice-text">
+          <h2>ما يشمله الضمان</h2>
+          <p>اضغط للاطلاع على حقوقك وشروط الضمان المشمولة</p>
+        </div>
+        <div class="choice-icon">✓</div>
+      </button>
+
+      <button type="button" class="big-choice red" onclick="openSection('exclusions')">
+        <div class="choice-text">
+          <h2>ما لا يشمله الضمان</h2>
+          <p>اضغط للاطلاع على الحالات المستثناة من الضمان</p>
+        </div>
+        <div class="choice-icon">✕</div>
+      </button>
+    </main>
+
+    <!-- شاشة عرض التفاصيل -->
+    <section id="detailsView" class="details-view">
+      <div class="top-bar">
+        <button type="button" class="back-btn" onclick="goHome()">
+          <span>&#8594;</span>
+          <span>رجوع للخلف</span>
+        </button>
+        <span class="section-badge" id="sectionBadge"></span>
+      </div>
+
+      <div class="terms-card">
+        <h2 class="card-heading" id="cardHeading"></h2>
+        <ul class="points-list" id="pointsList"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>شكراً لثقتكم في <strong>DELTA PHONE</strong></div>
+      <div id="lastUpdatedText" style="margin-top:3px; font-size:0.76rem;"></div>
+    </footer>
+  </div>
+
+  <script>
+    // لوحة ألوان مختلفة للدوائر المرقمة
+    const CIRCLE_COLORS = [
+      '#0ea5e9', // أزرق سماوي
+      '#8b5cf6', // بنفسجي
+      '#f59e0b', // برتقالي ذهبي
+      '#ec4899', // وردي
+      '#14b8a6', // فيروزي
+      '#6366f1', // نيلي
+      '#f97316', // برتقالي داكن
+      '#06b6d4', // سيان
+      '#84cc16', // أخضر ليموني
+      '#a855f7'  // أرجواني
+    ];
+
+    let termsData = {
+      shopName: 'DELTA PHONE',
+      subtitle: 'شروط الصيانة والضمان',
+      lastUpdated: '',
+      warranty: [],
+      exclusions: []
+    };
+
+    async function loadTerms() {
+      try {
+        // إضافة طابع زمني لتجاوز الكاش وعرض أحدث تعديل فوراً
+        const res = await fetch('terms.json?v=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          termsData = await res.json();
+        }
+      } catch (e) {
+        console.error('تعذر تحميل ملف الشروط:', e);
+      }
+
+      document.getElementById('shopTitle').textContent = termsData.shopName || 'DELTA PHONE';
+      document.getElementById('shopSub').textContent = termsData.subtitle || 'شروط الصيانة والضمان';
+      if (termsData.lastUpdated) {
+        document.getElementById('lastUpdatedText').textContent = 'آخر تحديث: ' + termsData.lastUpdated;
+      }
+
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('homeView').style.display = 'flex';
+    }
+
+    function openSection(type) {
+      const isWarranty = (type === 'warranty');
+      document.body.className = isWarranty ? 'mode-warranty' : 'mode-exclusions';
+
+      document.getElementById('homeView').style.display = 'none';
+      const details = document.getElementById('detailsView');
+      details.classList.add('active');
+
+      document.getElementById('sectionBadge').textContent = isWarranty ? 'قسم الضمان المشمول' : 'قسم الاستثناءات';
+      document.getElementById('cardHeading').innerHTML = isWarranty
+        ? '<span>✓</span> ما يشمله الضمان:'
+        : '<span>✕</span> ما لا يشمله الضمان:';
+
+      const items = isWarranty ? (termsData.warranty || []) : (termsData.exclusions || []);
+      const listEl = document.getElementById('pointsList');
+      listEl.innerHTML = '';
+
+      items.forEach((text, idx) => {
+        const li = document.createElement('li');
+        li.className = 'point-item';
+
+        const circle = document.createElement('span');
+        circle.className = 'num-circle';
+        circle.textContent = idx + 1;
+        circle.style.backgroundColor = CIRCLE_COLORS[idx % CIRCLE_COLORS.length];
+
+        const span = document.createElement('span');
+        span.textContent = text;
+
+        li.appendChild(circle);
+        li.appendChild(span);
+        listEl.appendChild(li);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      document.body.className = '';
+      document.getElementById('detailsView').classList.remove('active');
+      document.getElementById('homeView').style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    loadTerms();
+  </script>
+</body>
+</html>
